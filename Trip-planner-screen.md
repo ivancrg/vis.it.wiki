@@ -1,0 +1,2 @@
+# Introduction
+In this part of application users can plan their trip. They can also save it when they are done or in the middle of planning. In this step, user can create a list of things they should not forget to take on trip and they can update the list if it already exists in Profile settings. While planning the trip users choose destination country, city, type of accommodation, dates and other important information. Before starting their trip, users can also invite friends to accompany them in their travelling.

@@ -1,0 +1,2 @@
+# Introduction
+First step in the development of this application, is developing login and register screen. In the registration step users have to provide their full name, unique username and password. Only after they are registered users can log into the app and start using it. User information is displayed in user profile where it can also be updated, as well as where passwords can be changed.

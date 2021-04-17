@@ -1,0 +1,15 @@
+# Introduction
+Project vis.it is an Andriod application designed as all in one tool for travelling. It is formed in a way which guides users during trip planning to travelling, and finally follows them after the arrival at the destination. The app is divided into 4 main parts. The first part of application refers to exploring destinations which users can include into their trip. The second part is where users can plan every aspect and detail of their trip. The third part of the app is component which accompanies users during travelling. Finally, when users arrive to the destination they can use the last part of the app which includes functionalities regarding destination spot.
+
+# Team and organization
+The team consists of 5 members and we have meetings each Tuesday or more often, if needed.
+
+### Members
+* Karlo Graf
+* Hana Rut Lerga
+* Vanja Ljubobratović
+* Ivan Rubinić
+* Ivana Štimac
+
+### Roles
+Since we are using Kanban method to manage this project and tasks, we didn't define fixed hierarchy or any specific roles. Each member chooses the task they will work on and assigns another member to review his or her work and changes.

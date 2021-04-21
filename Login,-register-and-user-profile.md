@@ -5,10 +5,10 @@ First step in the development of this application, is developing login and regis
 --pod ovaj naslov idu 3 podnaslova
 
 
-### Sing in
+### Sign in
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda (ako su stvarno važni) za sign in layout pa screenshot kako izgleda
 
-### Sing up
+### Sign up
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za sign up layout pa screenshot kako izgleda
 
 ### User profile
@@ -19,6 +19,17 @@ First step in the development of this application, is developing login and regis
 
 ## Problems and solutions
 --problemi na koje smo naišli tijekom izrade, može se odnositi na logičku strukturu ili na neki problem u kodu... može se i kopirati errore/dijelove koda... tu treba ići i na koji način smo ih popravili
+
+## Issues
+[#1](https://github.com/ivancrg/vis.it/issues/1)
+[#3](https://github.com/ivancrg/vis.it/issues/3)
+[#4](https://github.com/ivancrg/vis.it/issues/4)
+[#5](https://github.com/ivancrg/vis.it/issues/5)
+[#6](https://github.com/ivancrg/vis.it/issues/6)
+[#34](https://github.com/ivancrg/vis.it/issues/34)
+[#35](https://github.com/ivancrg/vis.it/issues/35)
+[#36](https://github.com/ivancrg/vis.it/issues/36)
+[#37](https://github.com/ivancrg/vis.it/issues/37)
 
 ## Tasks and assignees
 Following list shows an overview of tasks and team members who have chosen to do them:
@@ -31,12 +42,3 @@ Following list shows an overview of tasks and team members who have chosen to do
 * Pull request for login and register - merged by Vanja Ljubobratović
 * Pull request for user profile - merged by Vanja Ljubobratović
 
-[#1](https://github.com/ivancrg/vis.it/issues/1)
-[#3](https://github.com/ivancrg/vis.it/issues/1)
-[#4](https://github.com/ivancrg/vis.it/issues/1)
-[#5](https://github.com/ivancrg/vis.it/issues/1)
-[#6](https://github.com/ivancrg/vis.it/issues/1)
-[#1](https://github.com/ivancrg/vis.it/issues/1)
-[#1](https://github.com/ivancrg/vis.it/issues/1)
-[#1](https://github.com/ivancrg/vis.it/issues/1)
-[#1](https://github.com/ivancrg/vis.it/issues/1)

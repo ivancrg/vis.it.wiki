@@ -4,8 +4,6 @@ First step in the development of this application, is developing login and regis
 ## Main features
 --pod ovaj naslov idu 3 podnaslova
 
-Linkanje issue-a: 
-[#1](https://github.com/ivancrg/vis.it/issues/1)
 
 ### Sing in
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda (ako su stvarno važni) za sign in layout pa screenshot kako izgleda
@@ -21,3 +19,16 @@ Linkanje issue-a:
 
 ## Problems and solutions
 --problemi na koje smo naišli tijekom izrade, može se odnositi na logičku strukturu ili na neki problem u kodu... može se i kopirati errore/dijelove koda... tu treba ići i na koji način smo ih popravili
+
+## Tasks and assignees
+Following list shows an overview of tasks and team members who have chosen to do them:
+* Splash screen - Vanja Ljubobratović
+* Login and register (interface) - Hana Rut Lerga
+* Login and register (database connection) - Ivan Rubinić 
+* User profile (interface) - Ivana Štimac
+* User profile (database connection) - Karlo Graf
+* Pull request for splash screen - merged by Ivan Rubinić
+* Pull request for login and register - merged by Vanja Ljubobratović
+* Pull request for user profile - merged by Vanja Ljubobratović
+
+[#1](https://github.com/ivancrg/vis.it/issues/1)

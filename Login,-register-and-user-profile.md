@@ -1,2 +1,20 @@
 # Introduction
 First step in the development of this application, is developing login and register screen. In the registration step users have to provide their full name, unique username and password. Only after they are registered users can log into the app and start using it. User information is displayed in user profile where it can also be updated, as well as where passwords can be changed.
+
+## Main features
+--pod ovaj naslov idu 3 podnaslova
+
+### Sing in
+--detaljnije opisan backend dijela s kopiranim važnim dijelovima koda (ako su stvarno važni) za sign in layout pa screenshot kako izgleda
+
+### Sing up
+--detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za sign up layout pa screenshot kako izgleda
+
+### User profile
+--detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
+
+## Transitions
+--opisati kako je povezano s drugim dijelovima aplikacije i na koji način se može pristupiti ovom dijelu (npr. user profile iz navigation drawer-a i tako to)
+
+## Problems and solutions
+--problemi na koje smo naišli tijekom izrade, može se i kopirati errore/dijelove koda, i na koji način smo ih popravili

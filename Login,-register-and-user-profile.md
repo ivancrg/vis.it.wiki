@@ -17,4 +17,4 @@ First step in the development of this application, is developing login and regis
 --opisati kako je povezano s drugim dijelovima aplikacije i na koji način se može pristupiti ovom dijelu (npr. user profile iz navigation drawer-a i tako to)
 
 ## Problems and solutions
---problemi na koje smo naišli tijekom izrade, može se i kopirati errore/dijelove koda, i na koji način smo ih popravili
+--problemi na koje smo naišli tijekom izrade, može se odnositi na logičku strukturu ili na neki problem u kodu... može se i kopirati errore/dijelove koda... tu treba ići i na koji način smo ih popravili

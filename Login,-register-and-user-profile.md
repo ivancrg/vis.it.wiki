@@ -32,13 +32,11 @@ Following list shows an overview of tasks and team members who have chosen to do
 * Pull request for user profile - merged by Vanja Ljubobratović
 
 [#1](https://github.com/ivancrg/vis.it/issues/1)
-
+[#3](https://github.com/ivancrg/vis.it/issues/1)
+[#4](https://github.com/ivancrg/vis.it/issues/1)
+[#5](https://github.com/ivancrg/vis.it/issues/1)
+[#6](https://github.com/ivancrg/vis.it/issues/1)
 [#1](https://github.com/ivancrg/vis.it/issues/1)
-
 [#1](https://github.com/ivancrg/vis.it/issues/1)
-
 [#1](https://github.com/ivancrg/vis.it/issues/1)
-
-[#1](https://github.com/ivancrg/vis.it/issues/1)
-
 [#1](https://github.com/ivancrg/vis.it/issues/1)

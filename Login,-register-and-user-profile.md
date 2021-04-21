@@ -4,7 +4,7 @@ First step in the development of this application, is developing login and regis
 ## Main features
 --pod ovaj naslov idu 3 podnaslova
 
-Pokusaj issue-a
+Linkanje issue-a: 
 [#1](https://github.com/ivancrg/vis.it/issues/1)
 
 ### Sing in

@@ -12,7 +12,7 @@ First step in the development of this application, is developing login and regis
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za sign up layout pa screenshot kako izgleda
 
 ### User profile
---detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
+--detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout, pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
 
 ## Transitions
 
@@ -39,4 +39,3 @@ Following list shows an overview of tasks and team members who have chosen to do
 * Pull request for splash screen - merged by Ivan Rubinić
 * Pull request for login and register - merged by Vanja Ljubobratović
 * Pull request for user profile - merged by Vanja Ljubobratović
-

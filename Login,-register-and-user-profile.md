@@ -15,10 +15,23 @@ First step in the development of this application, is developing login and regis
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
 
 ## Transitions
---opisati kako je povezano s drugim dijelovima aplikacije i na koji način se može pristupiti ovom dijelu (npr. user profile iz navigation drawer-a i tako to)
+When clicking on the app icon in the feed of a phone the first thing that opens up is the splash screen which immediately transitions to the login page.
+If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages.
 
 ## Problems and solutions
---problemi na koje smo naišli tijekom izrade, može se odnositi na logičku strukturu ili na neki problem u kodu... može se i kopirati errore/dijelove koda... tu treba ići i na koji način smo ih popravili
+* When changing navigation view textview from another fragment, we should create a header view from the navigation view. We can get the navigation view from getActivity() and then get the header view with navigationView.getHeaderView(). After that, we use headerView.findViewById(R.id.EXAMPLE).
+
+SOURCE: https://forums.xamarin.com/discussion/179589/change-textview-from-another-layout
+
+If you mean changing a textview from an navigation view, then try this one.
+```c
+NavigationView navigationView = (NavigationView)FindViewById(Resource.Id.navigationView1);
+View headerView = navigationView.GetHeaderView(0);
+TextView navUsername = (TextView)headerView.FindViewById(Resource.Id.edituser);
+navUsername.Text=("Your Text Here");
+```
+* When using Retrofit2 and executing its tasks, we should be careful concerning the sequency of executing the tasks. Upon calling the method that deals with network requests, downloading data etc., we should keep in mind that the method itself might not be fully executed before the program continues onto the next line. It will continue to execute in the background thread and this can lead to many undetected and synchronisation-wise problems.
+  * Specifically, in our app, after updating users information, it still displayed old information (before update) because method for updating is slower than method for getting data
 
 ## Issues
 [#1](https://github.com/ivancrg/vis.it/issues/1)

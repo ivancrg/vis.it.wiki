@@ -30,19 +30,9 @@ When clicking on the app icon in the feed of a phone the first thing that opens 
 If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages.
 
 ## Problems and solutions
-* When changing navigation view textview from another fragment, we should create a header view from the navigation view. We can get the navigation view from getActivity() and then get the header view with navigationView.getHeaderView(). After that, we use headerView.findViewById(R.id.EXAMPLE).
 
-SOURCE: https://forums.xamarin.com/discussion/179589/change-textview-from-another-layout
-
-If you mean changing a textview from an navigation view, then try this one.
-```c
-NavigationView navigationView = (NavigationView)FindViewById(Resource.Id.navigationView1);
-View headerView = navigationView.GetHeaderView(0);
-TextView navUsername = (TextView)headerView.FindViewById(Resource.Id.edituser);
-navUsername.Text=("Your Text Here");
-```
-* When using Retrofit2 and executing its tasks, we should be careful concerning the sequency of executing the tasks. Upon calling the method that deals with network requests, downloading data etc., we should keep in mind that the method itself might not be fully executed before the program continues onto the next line. It will continue to execute in the background thread and this can lead to many undetected and synchronisation-wise problems.
-  * Specifically, in our app, after updating users information, it still displayed old information (before update) because method for updating is slower than method for getting data
+* When using Retrofit2 and executing its tasks, we should be careful concerning the sequency of executing the tasks. Upon calling the method that deals with network requests, downloading data etc., we should keep in mind that the method itself might not be fully executed before the program continues onto the next line. It will continue to execute in the background thread and this can lead to many undetected problems synchronisation-wise.
+  * specifically in our app, user's information after updating still stayed the same because the method for updating executes slower than the method for retrieving the data
 
 
 ## Issues

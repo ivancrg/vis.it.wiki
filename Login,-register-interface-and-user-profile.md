@@ -6,12 +6,23 @@ First step in the development of this application, is developing login and regis
 
 
 ### Sign in
+
+[[images/signin.png]]
+
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda (ako su stvarno važni) za sign in layout pa screenshot kako izgleda
 
 ### Sign up
+
+[[images/signup.png]]
+
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za sign up layout pa screenshot kako izgleda
 
 ### User profile
+
+[[images/userProfile.png]]
+
+[[images/changePassword.png]]
+
 --detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
 
 ## Transitions

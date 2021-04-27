@@ -7,6 +7,7 @@ The following part explains every feature of this part of the app seperately.
 ### Sign in
 
 The image below shows the layout and design of "Sign in screen". The code for the visual layout of the screen is in fragment_login.xml file. Function in the background of the "SIGN IN" button compares data in the username and password textboxes to information located in Heroku database through API.
+
 [[images/signin.png]]
 
 ### Sign up

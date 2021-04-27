@@ -2,32 +2,75 @@
 First step in the development of this application, is developing login and register screen. In the registration step users have to provide their full name, unique username and password. Only after they are registered users can log into the app and start using it. User information is displayed in user profile where it can also be updated, as well as where passwords can be changed.
 
 ## Main features
---pod ovaj naslov idu 3 podnaslova
-
+The following part explains every feature of this part of the app seperately.
 
 ### Sign in
 
+The image below shows the layout and design of "Sign in screen". The code for the visual layout of the screen is in fragment_login.xml file. Function in the background of the "SIGN IN" button compares data in the username and password textboxes to information located in Heroku database through API.
 [[images/signin.png]]
-
---detaljnije opisan backend dijela s kopiranim važnim dijelovima koda (ako su stvarno važni) za sign in layout pa screenshot kako izgleda
 
 ### Sign up
 
-[[images/signup.png]]
+The image below shows the layout and design of "Register screen". The code for the visual layout of the screen is in fragment_register.xml file.
 
---detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za sign up layout pa screenshot kako izgleda
+[[images/signup.png]] <br>
+
+Function in the background of the "SIGN UP" button checks data inputed into textboxes, validates them and makes a post request to the Heroku database also through API using retrofit. Code below shows the Java code managing the response from database.
+
+> ```jaava
+>        RegisterPost registerPost = new RegisterPost(username, email, password, firstName, lastName);
+>        Retrofit retrofit = Database.getRetrofit();
+>        HerokuAPI herokuAPI = retrofit.create(HerokuAPI.class);
+>        Call<RegisterPost> call = herokuAPI.register(registerPost);
+>
+>        call.enqueue(new Callback<RegisterPost>() {
+>            @Override
+>            public void onResponse(@NotNull Call<RegisterPost> call, @NotNull Response<RegisterPost> response) {
+>                if (!response.isSuccessful()) {
+>                    Log.e("/register", "notSuccessful: Something went wrong. " + response.code());
+>                    Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
+>                    return;
+>                }
+>
+>                RegisterPost postResponse = response.body();
+>                assert postResponse != null;
+>                switch (postResponse.getFeedback()) {
+>                    case "database_error":
+>                        // Database error server-side
+>                        Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
+>                        break;
+>                    case "username_unavailable":
+>                        // Username not available
+>                        Toast.makeText(view.getContext(), "Sorry, this username is already taken.", Toast.LENGTH_LONG).show();
+>                        break;
+>                    case "user_registered":
+>                        // User is registered
+>                        Toast.makeText(view.getContext(), "Congratulations, you have been successfully registered.", Toast.LENGTH_LONG).show();
+>                        break;
+>                }
+>            }
+> ```
+
 
 ### User profile
 
-[[images/userProfile.png]]
+[[images/userProfile.png]] [[images/changePassword.png]]
 
-[[images/changePassword.png]]
-
---detaljnije opisan backend dijela s kopiranim važnim dijelovima koda za user profile layout pa screenshot kako izgleda + opisati isto tako i backend update-a i možda screenshot toga
+The "UPDATE" button copies data from textboxes, validates it and sends a post request to database. Button "CHANGE PASSWORD" opens the fragment on the right image which validates new password with confirmed password and posts new password to Heroku database. Information avaliable in the user profile is connected to the active session user. The code managing post for password update is structered in the same way as the code shown in the previous chapter.
 
 ## Transitions
 When clicking on the app icon in the feed of a phone the first thing that opens up is the splash screen which immediately transitions to the login page.
-If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages.
+If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages. 
+All of the transitions in the app use the same function showed below.
+
+> ```java
+> button.setOnClickListener(v -> {
+>            FragmentTransaction fragmentTransaction = getActivity()
+>                    .getSupportFragmentManager().beginTransaction();
+>            fragmentTransaction.replace(R.id.fragment_container, new Fragment());
+>            fragmentTransaction.commit();
+>        });
+> ```
 
 ## Problems and solutions
 

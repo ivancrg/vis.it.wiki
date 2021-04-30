@@ -96,7 +96,14 @@ Second type of errors were errors which occurred during the implementation of sp
 > jsonAdapter.notifyDataSetChanged();
 > ```
 
+## Choosing date of departure
+This part of the app was implemented through Date Picker awaliable on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
 
+### Problems
+A bug occured when trip post request was implemented, that was mentioned in the issue [#48](https://github.com/ivancrg/vis.it/issues/48). Although date of trip was correctly stored in the date variable in trip planning interface, when the information was saved to database it looked like a null object was recieved and the date in database was displayed like this "0000-00-00". To avoid this problem, in the last step before posting data to be saved in database the date variable is formatted to a string variable.
+
+## Accomodation, travelling mode, neccessities, participants
+All of the other fragments in the trip planning interface are structered in the same way. User writes information into a text box, and the information is forwarded to the main trip planning fragment which stores the information to database.
 
 # Issues
 [#15](https://github.com/ivancrg/vis.it/issues/15) 

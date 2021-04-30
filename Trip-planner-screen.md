@@ -8,13 +8,13 @@ SLIKA
 
 
 All parts of the trip planning are constructed in the same way. Firstly, for every part of the list, user can click on button, for example "Add country", it redirects them to fragment responsible for that part of planning. After users choose that part of information, they can click on button "Next" if they want to confirm that or "Cancel" if they don't. After clicking "Next", the application redirects them to next fragment of planning, but after clicking "Cancel" it redirects them back to the main interface shown on the image above. 
-In main interface, if users have already chosen some information, that information is diplayed, or if not, there is a default sentence displayed, for example "neka rečenica". Example for choosing a country is shown in the images below.
+In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "neka rečenica". Example for choosing a country is shown in the images below.
 
 SLIKA
 
 ## Choosing destination country
 For this part of trip planning an Android Country Picker library was implemented from this link https://github.com/hbb20/AndroidCountryPicker.
-To add this library to the project the following dependencie needs to be added: implementation 'com.hbb20:AndroidCountryPicker._version_'.
+To add this library to the project the following dependency needs to be added: implementation 'com.hbb20:AndroidCountryPicker._version_'.
 To implement country picker in XML layout of country fragment this code was used:
 
 > ```xml
@@ -34,13 +34,13 @@ And in the java code the country picker was implemented through following functi
 Mentioned component3 extracts only the name of the picked country which is sent as an argument to the next fragment "City Fragment" where users can choose a city based on the country they picked in this screen.
 
 ### Problems
-During implementation of this library Android Studio was constantly showing the NullPointerException error conserning the problem if a country is not picked. This error was resolved in issue [#46](https://github.com/ivancrg/vis.it/issues/46) when the code which gets the destination coutry was surrounded with a condition. This is the condition that needed to be checked: 
+During implementation of this library Android Studio was constantly showing the NullPointerException error concerning the problem if a country is not picked. This error was resolved in issue [#46](https://github.com/ivancrg/vis.it/issues/46) when the code which gets the destination country was surrounded with a condition. This is the condition that needed to be checked: 
 
 > ```java
 > country.getCpViewHelper().getSelectedCountry().getValue() != null
 > ```
 
-Another problem in this part of the trip planning was sending the information from country fragment to city fragment through the button "Next", and sending information from country fragment to trip planning fragment and than to city fragment through button "Cancel". 
+Another problem in this part of the trip planning was sending the information from country fragment to city fragment through the button "Next", and sending information from country fragment to trip planning fragment and later from trip planning fragment to city fragment through button "Cancel". 
 Following code gets the information from drop down list and saves it into bundle arguments to transfer that to the fragment needed.
 
 > ```java
@@ -56,11 +56,11 @@ Following code gets the information from drop down list and saves it into bundle
 > ```
 
 ## Choosing destination city
-This part of the trip planning process was implemented with a spinner which gets specific cities from choosen country through https://countriesnow.space/api/v0.1/countries/cities API. If country is not picked user gets a message to pick a country first, the next button is disabled and the cancel button becomes "Go back" button which takes the user back to the trip planning screen. 
+This part of the trip planning process was implemented with a spinner which gets specific cities from chosen country through https://countriesnow.space/api/v0.1/countries/cities API. If country is not picked user gets a message to pick a country first, the next button is disabled and the cancel button becomes "Go back" button which takes the user back to the trip planning screen. 
 
 SLIKA- znači city fragment ako nije izabrana zemlja.
 
-After user picks the destination country that information is sent to cit fragment which uses OkHttp POST request to the mentioned API and recieves all cities from the choosen country in a drop down list. Getting information from API is achieved in the following code:
+After user picks the destination country that information is sent to city fragment which uses OkHttp POST request to the mentioned API and receives all cities from the chosen country in a drop down list. Getting information from API is achieved in the following code:
 
 > ```java
 > OkHttpClient client = new OkHttpClient().newBuilder().build();
@@ -74,13 +74,13 @@ After user picks the destination country that information is sent to cit fragmen
 >         .build();
 > ```
 
-The data string which is added into body of the request variable is a string which containes the country information sent to the fragment through bundle arguments. After the data is fecthed from API as a JSON object it is formatted as an array list and than added into a spinner to create a drop down list.
+The data string which is added into body of the request variable is a string which contains the country information sent to the fragment through bundle arguments. After the data is fetched from API as a JSON object it is formatted as an array list and afterwards added into a spinner to create a drop down list.
 
 MOŽDA SLIKA CITY?
 
 ### Problems
-Most errors that occurred while creating the city fragment were connected to a clash of libraries which are used to store data into database, and library to fetch data from API. First version of the code was using Retrofit in combination with Unirest for POST request, but the dependencies for the two libraries could not be implemented in the same time, so the best resolution for te problem was to use OkHttp.
-Second type of errors were errors which occurred during the implementation of spinner. In the function that includes information into spinner the order in which data is processed is very important, so the only way to do that correctly was by formating the JSON response first, than adding data to spinner, than updating the JSON adapter. Code that solved the issue is shown belove.
+Most errors that occurred while creating the city fragment were connected to a clash of libraries which are used to store data into database, and library to fetch data from API. First version of the code was using Retrofit in combination with Unirest for POST request, but the dependencies for the two libraries could not be implemented in the same time, so the best resolution for this problem was to use OkHttp.
+Second type of errors were errors which occurred during the implementation of spinner. In the function that includes information into spinner the order in which data is processed is very important, so the only way to do that correctly was by formatting the JSON response first, after that adding data to spinner and then updating the JSON adapter. Code that solved the issue is shown below.
 
 > ```java
 > JSONObject cities = new JSONObject(myResponse);
@@ -97,13 +97,13 @@ Second type of errors were errors which occurred during the implementation of sp
 > ```
 
 ## Choosing date of departure
-This part of the app was implemented through Date Picker awaliable on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
+This part of the app was implemented through Date Picker available on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
 
 ### Problems
-A bug occured when trip post request was implemented, that was mentioned in the issue [#48](https://github.com/ivancrg/vis.it/issues/48). Although date of trip was correctly stored in the date variable in trip planning interface, when the information was saved to database it looked like a null object was recieved and the date in database was displayed like this "0000-00-00". To avoid this problem, in the last step before posting data to be saved in database the date variable is formatted to a string variable.
+A bug occurred when trip post request was implemented, that was mentioned in the issue [#48](https://github.com/ivancrg/vis.it/issues/48). Although date of trip was correctly stored in the date variable in trip planning interface, when the information was saved to database it looked like a null object was received and the date in database was displayed like this "0000-00-00". To avoid this problem, in the last step before posting data to be saved in database the date variable is formatted to a string variable.
 
-## Accomodation, travelling mode, neccessities, participants
-All of the other fragments in the trip planning interface are structered in the same way. User writes information into a text box, and the information is forwarded to the main trip planning fragment which stores the information to database.
+## Accommodation, travelling mode, necessities, participants
+All of the other fragments in the trip planning interface are structured in the same way. User writes information into a text box, and the information is forwarded to the main trip planning fragment which stores the information to database.
 
 # Issues
 [#15](https://github.com/ivancrg/vis.it/issues/15) 

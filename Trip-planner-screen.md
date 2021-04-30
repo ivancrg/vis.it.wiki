@@ -4,11 +4,11 @@ In this part of application users can plan their trip. While planning users choo
 # Main features
 When users click on link "Add a new plan" in navigation drawer, it redirects them to main interface for planning a trip. It consists of list of all information that they have to choose before saving the trip. Interface is shown in picture below. 
 
-SLIKA
+[[ images/planTrip1.png ]] [[ images/planTrip2.png ]]
 
 
 All parts of the trip planning are constructed in the same way. Firstly, for every part of the list, user can click on button, for example "Add country", it redirects them to fragment responsible for that part of planning. After users choose that part of information, they can click on button "Next" if they want to confirm that or "Cancel" if they don't. After clicking "Next", the application redirects them to next fragment of planning, but after clicking "Cancel" it redirects them back to the main interface shown on the image above. 
-In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "neka rečenica". Example for choosing a country is shown in the images below.
+In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "No country selected". Example for choosing a country is shown in the images below.
 
 SLIKA
 
@@ -58,7 +58,7 @@ Following code gets the information from drop down list and saves it into bundle
 ## Choosing destination city
 This part of the trip planning process was implemented with a spinner which gets specific cities from chosen country through https://countriesnow.space/api/v0.1/countries/cities API. If country is not picked user gets a message to pick a country first, the next button is disabled and the cancel button becomes "Go back" button which takes the user back to the trip planning screen. 
 
-SLIKA- znači city fragment ako nije izabrana zemlja.
+[[ images/cityNotChosen.png ]]
 
 After user picks the destination country that information is sent to city fragment which uses OkHttp POST request to the mentioned API and receives all cities from the chosen country in a drop down list. Getting information from API is achieved in the following code:
 
@@ -75,8 +75,6 @@ After user picks the destination country that information is sent to city fragme
 > ```
 
 The data string which is added into body of the request variable is a string which contains the country information sent to the fragment through bundle arguments. After the data is fetched from API as a JSON object it is formatted as an array list and afterwards added into a spinner to create a drop down list.
-
-MOŽDA SLIKA CITY?
 
 ### Problems
 Most errors that occurred while creating the city fragment were connected to a clash of libraries which are used to store data into database, and library to fetch data from API. First version of the code was using Retrofit in combination with Unirest for POST request, but the dependencies for the two libraries could not be implemented in the same time, so the best resolution for this problem was to use OkHttp.
@@ -98,6 +96,7 @@ Second type of errors were errors which occurred during the implementation of sp
 
 ## Choosing date of departure
 This part of the app was implemented through Date Picker available on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
+[[ images/date.png ]]
 
 ### Problems
 A bug occurred when trip post request was implemented, that was mentioned in the issue [#48](https://github.com/ivancrg/vis.it/issues/48). Although date of trip was correctly stored in the date variable in trip planning interface, when the information was saved to database it looked like a null object was received and the date in database was displayed like this "0000-00-00". To avoid this problem, in the last step before posting data to be saved in database the date variable is formatted to a string variable.

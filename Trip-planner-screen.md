@@ -55,6 +55,49 @@ Following code gets the information from drop down list and saves it into bundle
 > fragmentTransaction.commit();
 > ```
 
+## Choosing destination city
+This part of the trip planning process was implemented with a spinner which gets specific cities from choosen country through https://countriesnow.space/api/v0.1/countries/cities API. If country is not picked user gets a message to pick a country first, the next button is disabled and the cancel button becomes "Go back" button which takes the user back to the trip planning screen. 
+
+SLIKA- znači city fragment ako nije izabrana zemlja.
+
+After user picks the destination country that information is sent to cit fragment which uses OkHttp POST request to the mentioned API and recieves all cities from the choosen country in a drop down list. Getting information from API is achieved in the following code:
+
+> ```java
+> OkHttpClient client = new OkHttpClient().newBuilder().build();
+> MediaType mediaType = MediaType.parse("application/json");
+> RequestBody body = RequestBody.create(mediaType, "{\r\n   \"country\": \""+ data + "\"\r\n}");
+> Request request = new Request.Builder()
+>         .url("https://countriesnow.space/api/v0.1/countries/cities")
+>         .method("POST", body)
+>         .addHeader("Content-Type", "application/json")
+>         .addHeader("Cookie", "__cfduid=db014f690fb26fc59e5c50092c509f28b1619124682")
+>         .build();
+> ```
+
+The data string which is added into body of the request variable is a string which containes the country information sent to the fragment through bundle arguments. After the data is fecthed from API as a JSON object it is formatted as an array list and than added into a spinner to create a drop down list.
+
+MOŽDA SLIKA CITY?
+
+### Problems
+Most errors that occurred while creating the city fragment were connected to a clash of libraries which are used to store data into database, and library to fetch data from API. First version of the code was using Retrofit in combination with Unirest for POST request, but the dependencies for the two libraries could not be implemented in the same time, so the best resolution for te problem was to use OkHttp.
+Second type of errors were errors which occurred during the implementation of spinner. In the function that includes information into spinner the order in which data is processed is very important, so the only way to do that correctly was by formating the JSON response first, than adding data to spinner, than updating the JSON adapter. Code that solved the issue is shown belove.
+
+> ```java
+> JSONObject cities = new JSONObject(myResponse);
+> JSONArray cityArr = cities.getJSONArray("data");
+> 
+> ArrayList<String> list = new ArrayList<String>();
+> for (int i = 0; i < cityArr.length(); i++) {
+>   list.add(cityArr.getString(i));
+> }
+> ArrayAdapter<String> spinnerMenu = new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, list);
+> spinnerMenu.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+> spinner.setAdapter(spinnerMenu);
+> jsonAdapter.notifyDataSetChanged();
+> ```
+
+
+
 # Issues
 [#15](https://github.com/ivancrg/vis.it/issues/15) 
 [#17](https://github.com/ivancrg/vis.it/issues/17)

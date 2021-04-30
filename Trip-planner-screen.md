@@ -10,7 +10,7 @@ When users click on link "Add a new plan" in navigation drawer, it redirects the
 All parts of the trip planning are constructed in the same way. Firstly, for every part of the list, user can click on button, for example "Add country", it redirects them to fragment responsible for that part of planning. After users choose that part of information, they can click on button "Next" if they want to confirm that or "Cancel" if they don't. After clicking "Next", the application redirects them to next fragment of planning, but after clicking "Cancel" it redirects them back to the main interface shown on the image above. 
 In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "No country selected". Example for choosing a country is shown in the images below.
 
-SLIKA
+[[ images/choosing.png ]]
 
 ## Choosing destination country
 For this part of trip planning an Android Country Picker library was implemented from this link https://github.com/hbb20/AndroidCountryPicker.
@@ -96,6 +96,7 @@ Second type of errors were errors which occurred during the implementation of sp
 
 ## Choosing date of departure
 This part of the app was implemented through Date Picker available on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
+
 [[ images/date.png ]]
 
 ### Problems

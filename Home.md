@@ -1,6 +1,18 @@
 # Introduction
 Project vis.it is an Andriod application designed as all in one tool for travelling. It is formed in a way which guides users during trip planning to travelling, and finally follows them after the arrival at the destination. The app is divided into 4 main parts. The first part of application refers to exploring destinations which users can include into their trip. The second part is where users can plan every aspect and detail of their trip. The third part of the app is component which accompanies users during travelling. Finally, when users arrive to the destination they can use the last part of the app which includes functionalities regarding destination spot.
 
+
+# Wiki contents
+
+* [Login, register interface and user profile](https://github.com/ivancrg/vis.it/wiki/Login,-register-interface-and-user-profile)
+* [Home screen and navigation drawer](https://github.com/ivancrg/vis.it/wiki/Home-screen-and-navigation-drawer)
+* [Explore screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Explore-screen)
+* [Trip planner screen](https://github.com/ivancrg/vis.it/wiki/Trip-planner-screen)
+* [Travelling screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Travelling-screen)
+* [Destination screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Destination-screen)
+* [Requirements (in progress)](https://github.com/ivancrg/vis.it/wiki/Requirements)
+
+
 # Team and organization
 The team consists of 5 members and we have meetings each Tuesday or more often, if needed.
 

@@ -13,3 +13,18 @@ The team consists of 5 members and we have meetings each Tuesday or more often, 
 
 ### Roles
 Since we are using Kanban method to manage this project and tasks, we didn't define fixed hierarchy or any specific roles. Each member chooses the task they will work on and assigns another member to review his or her work and changes.
+
+# Project planning
+## Work breakdown structure (WBS)
+Following image shows WBS graph:
+
+[[ images/wbs.png ]]
+
+## Program Evaluation and Review Technique (PERT)
+Following image shows PERT graph:
+
+[[ images/pert.png ]]
+
+Following image shows PERT table with estimated time for each task: 
+
+[[ images/pertTablica.png ]]

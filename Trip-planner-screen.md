@@ -14,7 +14,12 @@ In main interface, if users have already chosen some information, that informati
 
 ## Choosing destination country
 For this part of trip planning an Android Country Picker library was implemented from this link https://github.com/hbb20/AndroidCountryPicker.
-To add this library to the project the following dependency needs to be added: implementation 'com.hbb20:AndroidCountryPicker._version_'.
+To add this library to the project the following dependency needs to be added: 
+
+> ```java
+> implementation 'com.hbb20:AndroidCountryPicker._version_'
+> ```
+
 To implement country picker in XML layout of country fragment this code was used:
 
 > ```xml

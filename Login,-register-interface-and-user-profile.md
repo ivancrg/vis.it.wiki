@@ -18,7 +18,7 @@ The image below shows the layout and design of "Register screen". The code for t
 
 Function in the background of the "SIGN UP" button checks data inputed into textboxes, validates them and makes a post request to the Heroku database also through API using retrofit. Code below shows the Java code managing the response from database.
 
-> ```jaava
+> ```java
 >        RegisterPost registerPost = new RegisterPost(username, email, password, firstName, lastName);
 >        Retrofit retrofit = Database.getRetrofit();
 >        HerokuAPI herokuAPI = retrofit.create(HerokuAPI.class);
@@ -59,6 +59,10 @@ Function in the background of the "SIGN UP" button checks data inputed into text
 
 The "UPDATE" button copies data from textboxes, validates it and sends a post request to database. Button "CHANGE PASSWORD" opens the fragment on the right image which validates new password with confirmed password and posts new password to Heroku database. Information avaliable in the user profile is connected to the active session user. The code managing post for password update is structered in the same way as the code shown in the previous chapter.
 
+### Backend API
+
+Direct comunication with Heroku API...
+
 ## Transitions
 When clicking on the app icon in the feed of a phone the first thing that opens up is the splash screen which immediately transitions to the login page.
 If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages. 
@@ -97,7 +101,8 @@ Following list shows an overview of tasks and team members who have chosen to do
 * Login and register (database connection) - Ivan Rubinić 
 * User profile (interface) - Ivana Štimac
 * User profile (database connection) - Karlo Graf
+* Password hashing and information validation - Ivan Rubinić
 * Pull request for splash screen - merged by Ivan Rubinić
 * Pull request for login and register - merged by Vanja Ljubobratović
 * Pull request for user profile - merged by Vanja Ljubobratović
-
+* Pull request for password hashing and information validation - reviewed by Ivana Štimac and Hana Rut Lerga, merged by Ivana Štimac

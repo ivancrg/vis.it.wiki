@@ -121,5 +121,7 @@ All of the other fragments in the trip planning interface are structured in the 
 [#48](https://github.com/ivancrg/vis.it/issues/48)
 
 # Tasks and assignees
-* Main interface and post request - Ivana Štimac
+* Main interface for trip planning - Ivana Štimac
+* Post request to database - Ivana Štimac
 * Interfaces for specific parts of planning - Hana Rut Lerga
+* Pull request for trip planning - reviewed by Ivan Rubinić, merged by Hana Rut Lerga

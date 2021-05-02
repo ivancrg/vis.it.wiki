@@ -2,17 +2,17 @@
 In this part of application users can plan their trip. While planning users choose destination country from list, city, link or address to accommodation, date of departure and other important information.
 
 # Main features
-When users click on link "Add a new plan" in navigation drawer, it redirects them to main interface for planning a trip. It consists of list of all information that they have to choose before saving the trip. Interface is shown in picture below. 
+When users click on link "Add a new plan" in navigation drawer, it redirects them to main interface (TripPlannerFragment class) for planning a trip. It consists of list of all information that they have to choose before saving the trip. Interface is shown in picture below. 
 
 [[ images/planTrip1.png ]] [[ images/planTrip2.png ]]
 
 
 All parts of the trip planning are constructed in the same way. Firstly, for every part of the list, user can click on button, for example "Add country", it redirects them to fragment responsible for that part of planning. After users choose that part of information, they can click on button "Next" if they want to confirm that or "Cancel" if they don't. After clicking "Next", the application redirects them to next fragment of planning, but after clicking "Cancel" it redirects them back to the main interface shown on the image above. 
-In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "No country selected". Example for choosing a country is shown in the images below.
+In main interface, if users have already chosen some information, that information is displayed, or if not, there is a default sentence displayed, for example "No country selected". Before saving trip in the database, information is stored in static variables of TripPlanning class. Example for choosing a country is shown in the images below.
 
 [[ images/choosing.png ]]
 
-## Choosing destination country
+## Choosing destination country (CountryFragment class)
 For this part of trip planning an Android Country Picker library was implemented from this link https://github.com/hbb20/AndroidCountryPicker.
 To add this library to the project the following dependency needs to be added: 
 
@@ -60,7 +60,7 @@ Following code gets the information from drop down list and saves it into bundle
 > fragmentTransaction.commit();
 > ```
 
-## Choosing destination city
+## Choosing destination city (CityFragment class)
 This part of the trip planning process was implemented with a spinner which gets specific cities from chosen country through https://countriesnow.space/api/v0.1/countries/cities API. If country is not picked user gets a message to pick a country first, the next button is disabled and the cancel button becomes "Go back" button which takes the user back to the trip planning screen. 
 
 [[ images/cityNotChosen.png ]]
@@ -99,7 +99,7 @@ Second type of errors were errors which occurred during the implementation of sp
 > jsonAdapter.notifyDataSetChanged();
 > ```
 
-## Choosing date of departure
+## Choosing date of departure (DateFragment class)
 This part of the app was implemented through Date Picker available on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
 In addition, selecting date before today is disabled by adding following line to the code:
 
@@ -112,7 +112,7 @@ datePicker.setMinDate(System.currentTimeMillis() - 1000);
 ### Problems
 A bug occurred when trip post request was implemented, that was mentioned in the issue [#48](https://github.com/ivancrg/vis.it/issues/48). Although date of trip was correctly stored in the date variable in trip planning interface, when the information was saved to database it looked like a null object was received and the date in database was displayed like this "0000-00-00". To avoid this problem, in the last step before posting data to be saved in database the date variable is formatted to a string variable.
 
-## Accommodation, travelling mode, necessities, participants
+## Accommodation, travelling mode, necessities, participants (AccommodationFragment, TravellingModeFragment, TravellingNecessitiesFragment and ParticipantsFragment classes)
 All of the other fragments in the trip planning interface are structured in the same way. User writes information into a text box, and the information is forwarded to the main trip planning fragment which stores the information to database.
 
 # Issues
@@ -124,6 +124,7 @@ All of the other fragments in the trip planning interface are structured in the 
 [#46](https://github.com/ivancrg/vis.it/issues/46)
 [#47](https://github.com/ivancrg/vis.it/issues/47)
 [#48](https://github.com/ivancrg/vis.it/issues/48)
+[#49](https://github.com/ivancrg/vis.it/issues/49)
 
 # Tasks and assignees
 * Main interface for trip planning - Ivana Štimac

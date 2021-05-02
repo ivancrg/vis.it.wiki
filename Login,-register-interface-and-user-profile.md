@@ -59,10 +59,6 @@ Function in the background of the "SIGN UP" button checks data inputed into text
 
 The "UPDATE" button copies data from textboxes, validates it and sends a post request to database. Button "CHANGE PASSWORD" opens the fragment on the right image which validates new password with confirmed password and posts new password to Heroku database. Information avaliable in the user profile is connected to the active session user. The code managing post for password update is structered in the same way as the code shown in the previous chapter.
 
-### Backend API
-
-Direct comunication with Heroku API...
-
 ## Transitions
 When clicking on the app icon in the feed of a phone the first thing that opens up is the splash screen which immediately transitions to the login page.
 If a user does not have an account they can access the registration interface through a click on text "Not a member? Sign up now!" After logging into the app user profile can be accessed through a button in the top right corner at all pages. 
@@ -76,6 +72,56 @@ All of the transitions in the app use the same function showed below.
 >            fragmentTransaction.commit();
 >        });
 > ```
+
+## Instructions - Adding the loading GIF
+As the loading GIF was first added to login and register processes, we decided to explain the proces of adding the GIF on this Wiki page since we presume that it will be found useful in the future.
+
+### Creating the layout view for the GIF
+Standard ImageView is not able to show GIF files. Instead, I chose to use pre-coded implementation.
+
+Implementation that we need to add to `build.gradle (Module: vis.it.app)`:
+
+- ```java
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
+    ```
+
+View that we need to add to the screen on which we want to display waiting GIF:
+
+- ```xml
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/loadingGIFId"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/loading"
+        android:visibility="gone" />
+     ```
+
+You also need to center it inside the screen in order to look good. In my opinion, at least.
+
+### `Fragment.java` level variable
+GifImageView for GIF so that we can access it from anywhere inside of` Fragment.java`.
+
+```java
+private pl.droidsonroids.gif.GifImageView loadingImageView;
+```
+
+### Setting `loadingImageView` from fragment's `onCreateView` method
+We need to add a value to `loadingImageView`.
+
+```java
+loadingImageView = (pl.droidsonroids.gif.GifImageView) view.findViewById(R.id.loginFragmentLoading);
+```
+
+### Showing and hiding the GifImageView
+You will also need to pick appropriate places to show/hide the GIF which can be done as easy as it gets.
+
+```java
+// Showing the waiting GIF
+loadingImageView.setVisibility(View.VISIBLE);
+
+// Hiding the waiting GIF
+loadingImageView.setVisibility(View.GONE);
+```
 
 ## Problems and solutions
 

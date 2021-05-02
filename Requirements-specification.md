@@ -1,5 +1,8 @@
 # Introduction
 
+This page explains the requirements specification for the app. 
+[Diagrams](https://github.com/ivancrg/vis.it/wiki/Diagrams) connected with each request are available on a separate wiki page.
+
 ## Request 1 - Login and register screens
 
 To use the application, the user should be registered first, therefore the first screen available for the user should be an interface for login or registration. The login page should ask for a username and password. Register screen should ask for the user's first name, last name, e-mail address, username, and password. When the user registers or logs in they should be forwarded to the user profile screen.

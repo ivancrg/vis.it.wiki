@@ -16,42 +16,119 @@ The image below shows the layout and design of "Register screen". The code for t
 
 [[images/signup.png]] <br>
 
-Function in the background of the "SIGN UP" button checks data inputed into textboxes, validates them and makes a post request to the Heroku database also through API using retrofit. Code below shows the Java code managing the response from database.
+Method in the background of the "SIGN UP" button checks data inputted into textboxes, validates them and makes a POST request to the Heroku database also through API using Retrofit2. We will briefly explain what the method does and how does it do it.
 
-> ```java
->        RegisterPost registerPost = new RegisterPost(username, email, password, firstName, lastName);
->        Retrofit retrofit = Database.getRetrofit();
->        HerokuAPI herokuAPI = retrofit.create(HerokuAPI.class);
->        Call<RegisterPost> call = herokuAPI.register(registerPost);
->
->        call.enqueue(new Callback<RegisterPost>() {
->            @Override
->            public void onResponse(@NotNull Call<RegisterPost> call, @NotNull Response<RegisterPost> response) {
->                if (!response.isSuccessful()) {
->                    Log.e("/register", "notSuccessful: Something went wrong. " + response.code());
->                    Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
->                    return;
->                }
->
->                RegisterPost postResponse = response.body();
->                assert postResponse != null;
->                switch (postResponse.getFeedback()) {
->                    case "database_error":
->                        // Database error server-side
->                        Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
->                        break;
->                    case "username_unavailable":
->                        // Username not available
->                        Toast.makeText(view.getContext(), "Sorry, this username is already taken.", Toast.LENGTH_LONG).show();
->                        break;
->                    case "user_registered":
->                        // User is registered
->                        Toast.makeText(view.getContext(), "Congratulations, you have been successfully registered.", Toast.LENGTH_LONG).show();
->                        break;
->                }
->            }
-> ```
+#### `registerUser` method
+First of all, we hash the inserted, evaluated password using BCrypt algorithm. Next, we instantiate a `RegisterPost` object. We use it during sending a request towards vis.it API, as well as when receiving response from vis.it API (for registering purposes):
 
+```java
+String passwordHashed = BCrypt.hashpw(password, BCrypt.gensalt());
+RegisterPost registerPost = new RegisterPost(username, email, password, firstName, lastName);
+```
+
+* Sending `RegisterPost` object towards vis.it API:
+  * Encapsulates new user’s username, email, hashed password, first and last name
+* Receiving `RegisterPost` object as a response from vis.it API:
+  * Contains feedback (can be "database_error" or "username_unavailable" or "user_registered")
+
+Next, we retrieve a retrofit object which is generated using a method inside of `Database.java`. The following statement generates an implementation of the appropriately designed HerokuAPI interface after which we create a `Call` that can be used to make an asynchronous or synchronous HTTP request to the remote webserver.
+
+```java
+Retrofit retrofit = Database.getRetrofit();
+HerokuAPI herokuAPI = retrofit.create(HerokuAPI.class);
+Call<RegisterPost> call = herokuAPI.register(registerPost);
+```
+
+The following block of statements will make a request towards vis.it API. We also must implement onResponse and onFailure methods which are executed based on the result of the request towards the remote server. `onResponse` method first check whether the response was successful and if yes, continues to check what was the feedback of the requested operation towards the vis.it database. `onFailure` method executes in case the vis.it API does not generate a response. I think that further explanation is not necessary since the code is pretty self-explanatory.
+
+```java
+call.enqueue(new Callback<RegisterPost>() {
+    @Override
+    public void onResponse(@NotNull Call<RegisterPost> call, @NotNull Response<RegisterPost> response) {
+        // Hiding the waiting GIF
+        loadingImageView.setVisibility(View.GONE);
+
+        if (!response.isSuccessful()) {
+            // Not OK
+        }
+
+        RegisterPost postResponse = response.body();
+        assert postResponse != null;
+        
+        switch (postResponse.getFeedback()) {
+            case "database_error":
+                // Database error server-side
+                break;
+            case "username_unavailable":
+                // Username not available
+                break;
+            case "user_registered":
+                // User is registered
+                break;
+        }
+    }
+
+	@Override
+    public void onFailure(@NotNull Call<RegisterPost> call, @NotNull Throwable t) {
+        // Something went wrong
+    }
+});
+```
+
+
+
+The code below is the complete code of the “registerUser” method.
+
+```java
+// Hashing variable password and storing it to passwordHashed
+String passwordHashed = BCrypt.hashpw(password, BCrypt.gensalt());
+
+RegisterPost registerPost = new RegisterPost(username, email, passwordHashed, firstName, lastName);
+
+Retrofit retrofit = Database.getRetrofit();
+HerokuAPI herokuAPI = retrofit.create(HerokuAPI.class);
+
+Call<RegisterPost> call = herokuAPI.register(registerPost);
+
+call.enqueue(new Callback<RegisterPost>() {
+    @Override
+    public void onResponse(@NotNull Call<RegisterPost> call, @NotNull Response<RegisterPost> response) {
+        // Hiding the waiting GIF
+        loadingImageView.setVisibility(View.GONE);
+
+        if (!response.isSuccessful()) {
+            // Not OK
+            Log.e("/register", "notSuccessful: Something went wrong. " + response.code());
+            Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        RegisterPost postResponse = response.body();
+
+        assert postResponse != null;
+        switch (postResponse.getFeedback()) {
+            case "database_error":
+                // Database error server-side
+                Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
+                break;
+            case "username_unavailable":
+                // Username not available
+                Toast.makeText(view.getContext(), "Sorry, this username is already taken.", Toast.LENGTH_LONG).show();
+                break;
+            case "user_registered":
+                // User is registered
+                Toast.makeText(view.getContext(), "Congratulations, you have been successfully registered.", Toast.LENGTH_LONG).show();
+                break;
+        }
+    }
+
+    @Override
+    public void onFailure(@NotNull Call<RegisterPost> call, @NotNull Throwable t) {
+        Toast.makeText(view.getContext(), "Sorry, there was an error.", Toast.LENGTH_LONG).show();
+        Log.e("/register", "onFailure: Something went wrong. " + t.getMessage());
+    }
+});
+```
 
 ### User profile
 

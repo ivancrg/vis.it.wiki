@@ -101,6 +101,11 @@ Second type of errors were errors which occurred during the implementation of sp
 
 ## Choosing date of departure
 This part of the app was implemented through Date Picker available on https://material.io/components/date-pickers. Picked date is formatted as a LocalDate variable and saved as a Date variable so it can be correctly formatted for the POST request when saving all trip information to database. 
+In addition, selecting date before today is disabled by adding following line to the code:
+
+```java
+datePicker.setMinDate(System.currentTimeMillis() - 1000);
+```
 
 [[ images/date.png ]]
 

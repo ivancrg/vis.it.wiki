@@ -16,8 +16,14 @@ After logging into the app user can access a navigation drawer which helps them 
 
 # Features diagrams
 
-For every feature of the navigation drawer, there is the same implementation logic used, therefore we created two examples of use case diagrams that demonstrate the trip planning part of the app and the travelling screen. Following images show those two diagrams.
+For every feature of the navigation drawer, there is the same implementation logic used, therefore we created two examples of use case diagrams that demonstrate the trip planning part of the app and the traveling screen. The following images show those two diagrams.
 
 [[ images/diagrams/useCaseTripPlanner.png ]]
 
 [[ images/diagrams/useCaseTravelling.png ]]
+
+# Class diagram - example
+
+The image below shows an example of a class diagram from the trip planning part of the app.
+
+[[ images/diagrams/classExample.png ]]

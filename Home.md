@@ -11,6 +11,7 @@ Project vis.it is an Andriod application designed as all in one tool for travell
 * [Travelling screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Travelling-screen)
 * [Destination screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Destination-screen)
 * [Requirements (in progress)](https://github.com/ivancrg/vis.it/wiki/Requirements)
+* [Diagrams](https://github.com/ivancrg/vis.it/wiki/Diagrams)
 
 
 # Team and organization

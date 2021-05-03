@@ -60,3 +60,7 @@ It should retrieve relevant information from a selected API (still in developmen
 To display our main, vertical RV, we need to create an instance of `VerticalRecyclerViewAdapter` (holds our data for RV) and locate our view container inside of `explore_fragment.xml`. Then, we need to create a `LinearLayoutManager` which is responsible for placing items into the RV. After that, only thing left is to link the instances of `LinearLayoutManager` and `VerticalRecyclerViewAdapter` with our view container for vertical RV from `explore_fragment.xml`.
 
 The same thing (concerning the layout manager and adapter for placing items into the RV) is also needed for horizontal RV and is implemented inside of the `VerticalRecyclerViewAdapter` class.
+
+# Tasks and assignees
+* Nested Recycler View - Ivan Rubinić
+* API for filling  Recycler View with data - Vanja Ljubobratović and Karlo Graf 

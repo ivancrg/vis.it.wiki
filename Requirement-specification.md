@@ -1,6 +1,6 @@
 # Introduction
 
-This page explains the requirements specification for the app.
+This page explains the requirement specification for the app.
 
 [Diagrams](https://github.com/ivancrg/vis.it/wiki/Diagrams) connected with each request are available on a separate wiki page.
 

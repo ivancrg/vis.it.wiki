@@ -11,3 +11,58 @@ List of trips was implemented through recycler view which is explained in "Explo
 For each trip in list users can click on button "View details". It redirects them to the following screen:
 
 [[ images/chosenTrip.png ]] [[ images/chosenTrip1.png ]]
+
+#RUBINICEV DIO
+
+
+# Music feature
+This part of the travelling screen gives the user a chance to listen to 20 different songs that are in the top-recommended music from the Shazam app.
+The API used for the feature lists different songs each week.
+The code that accesses Shazam API is shown below:
+```java
+        OkHttpClient client = new OkHttpClient().newBuilder()
+                .build();
+        Request request = new Request.Builder()
+                .url("https://shazam.p.rapidapi.com/songs/list-recommendations?key=SHA_KEY")
+                .method("GET", null)
+                .addHeader("X-RapidAPI-Key", "API_KEY")
+                .addHeader("X-RapidAPI-Host", "shazam.p.rapidapi.com")
+                .build();
+```
+After accessing the API and reading the JSON answer, variable "track" gets the url for the song which is than parsed into MediaPlayer, as shown below:
+```java
+        JSONObject song = musicArr.getJSONObject(rand);
+        track = song.getJSONObject("hub").getJSONArray("actions")
+                .getJSONObject(1).getString("uri");
+        MediaPlayer player = MediaPlayer.create(getContext(), Uri.parse(track));
+```
+The layout for music feature is shown on the image below.
+
+![image](https://user-images.githubusercontent.com/46451875/119238288-f1dd1b80-bb41-11eb-9779-2d382650e4bd.png)
+
+# Time feature
+This part of the travelling screen gives the user information about the time at their home location, current location following the user during travelling, and the destination city. Time at home is information gathered from the database, the current location is accessed through the user's phone location, and the destination time is gathered from destination latitude and longitude saved in the "My trips" part of the app and then forwarded to this part of the app.
+
+Getting exact time at latitude and longitude is done in the method "private void getTimeZoneAPI()" which uses TimeZoneDB API.
+Since the variable "destinationTime" textview is created in the main thread, the only way to change the text inside it is by calling the runOnUiThread method. So the code for the destination time feature is as follows:
+
+```java
+JSONObject timeObject = new JSONObject(myResponse);
+time = timeObject.get("formatted").toString();
+
+getActivity().runOnUiThread(new Runnable() {
+      @Override
+      public void run() {
+             if (time.length() > 10){
+                   destinationTime.setText(time.substring(time.length() - 8, time.length() - 3));
+             } else {
+                   destinationTime.setText("unavailable");
+             }
+      }
+});
+```
+The layout of the time feature is shown in the image below.
+---insert picture of layout---
+
+# Weather feature
+In progress...

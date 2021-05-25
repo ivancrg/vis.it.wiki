@@ -41,7 +41,7 @@ The layout for music feature is shown on the image below.
 ![image](https://user-images.githubusercontent.com/46451875/119238288-f1dd1b80-bb41-11eb-9779-2d382650e4bd.png)
 
 # Time feature
-This part of the travelling screen gives the user information about the time at their home location, current location following the user during travelling, and the destination city. Time at home is information gathered from the database, the current location is accessed through the user's phone location, and the destination time is gathered from destination latitude and longitude saved in the "My trips" part of the app and then forwarded to this part of the app.
+This part of the travelling screen gives the user information about the time at the current location following the user during travelling, and the destination city. Time at the current location is accessed through the user's phone location, and the destination time is gathered from destination latitude and longitude saved in the "My trips" part of the app and then forwarded to this part of the app.
 
 Getting exact time at latitude and longitude is done in the method "private void getTimeZoneAPI()" which uses TimeZoneDB API.
 Since the variable "destinationTime" textview is created in the main thread, the only way to change the text inside it is by calling the runOnUiThread method. So the code for the destination time feature is as follows:

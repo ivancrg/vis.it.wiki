@@ -61,8 +61,19 @@ getActivity().runOnUiThread(new Runnable() {
       }
 });
 ```
+TextBox which displays time is updated through the timer which has to be stopped in case the user exists this fragment, therefore it is crucial to implement following function in the TimeFragment class.
+
+```java
+@Override
+    public void onDetach(){
+        super.onDetach();
+        timer.cancel();
+    }
+```
+
 The layout of the time feature is shown in the image below.
----insert picture of layout---
+
+![Capture](https://user-images.githubusercontent.com/46451875/120026552-850acb00-bff2-11eb-9cb4-825f2e365eab.PNG)
 
 # Weather feature
 In progress...

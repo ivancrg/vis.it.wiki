@@ -254,3 +254,8 @@ Received data is shown in UI according to the created layout file - `fragment_tr
         linearLayout1.setVisibility(View.VISIBLE);
     }
 ```
+
+## Result
+Screenshot showing the weather feature is shown below.
+
+[[ images/TravellingWeatherFragment_Screen.png ]]

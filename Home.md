@@ -8,9 +8,12 @@ Project vis.it is an Andriod application designed as all in one tool for traveli
 * [Home screen and navigation drawer](https://github.com/ivancrg/vis.it/wiki/Home-screen-and-navigation-drawer)
 * [Explore screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Explore-screen)
 * [Trip planner screen](https://github.com/ivancrg/vis.it/wiki/Trip-planner-screen)
-* [Travelling screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Travelling-screen)
+* [Travelling screen](https://github.com/ivancrg/vis.it/wiki/Travelling-screen)
 * [Destination screen (in progress)](https://github.com/ivancrg/vis.it/wiki/Destination-screen)
 * [Requirement specification (in progress)](https://github.com/ivancrg/vis.it/wiki/Requirement-specification)
+* [Diagrams](https://github.com/ivancrg/vis.it/wiki/Diagrams)
+* [Testing](https://github.com/ivancrg/vis.it/wiki/Testing)
+* [vis.it API](https://github.com/ivancrg/vis.it/wiki/vis.it-API)
 
 
 # Team and organization

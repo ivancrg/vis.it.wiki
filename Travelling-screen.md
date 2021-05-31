@@ -262,3 +262,9 @@ Received data is shown in UI according to the created layout file - `fragment_tr
 Screenshot showing the weather feature is shown below.
 
 [[ images/TravellingWeatherFragment_Screen.png ]]
+
+## Assignees
+[Travelling screen milestone](https://github.com/ivancrg/vis.it/milestone/6) was implemented by:
+* Hana Rut Lerga
+* Ivan Rubinić
+* Ivana Štimac

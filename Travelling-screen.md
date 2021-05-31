@@ -76,4 +76,181 @@ The layout of the time feature is shown in the image below.
 ![Capture](https://user-images.githubusercontent.com/46451875/120026552-850acb00-bff2-11eb-9cb4-825f2e365eab.PNG)
 
 # Weather feature
-In progress...
+This part of the "On the go" section of the application can be used to check what are the weather conditions at the destination we are travelling to.
+
+## Creating model according to OpenWeatherMap API
+The most time-consuming part of creating weather feature was designing a model that would reflect JSON file structure that OpenWeatherMap Onecall API offers. We used [Online JSON Viewer](http://jsonviewer.stack.hu/) for visualizing the received JSON response and it helped us really much in creating the model. The two pictures below show the difference visualization makes.
+
+[[ images/OWM_Onecall_JSON_Plain.png.png ]] [[ images/OWM_Onecall_JSON_Visualized.png ]]
+
+Model created with the help of visualization is shown on the picture below.
+
+[[ images/OWM_Onecall_Class_Model.png ]]
+
+## Downloading data from OpenWeatherMap API
+OpenWeatherMap API data is downloaded using Retrofit2 which also (when correctly configured) automatically populates the previously created weather model using received data. The process is very similar to the process of communicating with vis.it API - we won't go into further details since the explanation can be found on other Wiki pages with similar examples. Code for downloading data and populating weather models is attached below.
+
+```java
+   private void downloadWeatherData() {
+        Retrofit retrofit = OpenWeatherMap.getRetrofit();
+        OpenWeatherMapAPI openWeatherMapAPI = retrofit.create(OpenWeatherMapAPI.class);
+        Call<WeatherData> call = openWeatherMapAPI.getWeatherData(lat, lon, OpenWeatherMap.getApiKey(), OpenWeatherMap.UNITS.METRIC);
+
+        call.enqueue(new Callback<WeatherData>() {
+            @Override
+            public void onResponse(@NotNull Call<WeatherData> call, @NotNull Response<WeatherData> response) {
+                if (!response.isSuccessful()) {
+                    // Not OK
+                    Log.e("/getWeatherData", "notSuccessful: Something went wrong. " + response.code());
+                    Toast.makeText(getContext(), "Sorry, the weather forecast is not available.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                assert response.body() != null;
+                WeatherData weatherData = response.body();
+
+                // Display name of destination city
+                location.setText(destinationCity);
+
+                // Making sure that the first letter of the description is always
+                // upper case and all the other letters lower case
+                String desc = Character.toUpperCase(weatherData.getCurrentWeatherData().getWeatherDescription().get(0).getDescription().charAt(0))
+                        + weatherData.getCurrentWeatherData().getWeatherDescription().get(0).getDescription().substring(1).toLowerCase();
+
+                // Display current weather conditions
+                description.setText(desc);
+                temperature.setText(String.format("%s°C", weatherData.getCurrentWeatherData().getTemperature().toString()));
+                humidity.setText(String.format("%s%%", weatherData.getCurrentWeatherData().getHumidity().toString()));
+                pressure.setText(String.format("%shPa", weatherData.getCurrentWeatherData().getPressure().toString()));
+                windSpeed.setText(String.format("%sm/s", weatherData.getCurrentWeatherData().getWindSpeed().toString()));
+                windDirection.setText(String.format("%s°", weatherData.getCurrentWeatherData().getWindDirection().toString()));
+
+
+                // Display image according to weather conditions
+                icon = weatherData.getCurrentWeatherData().getWeatherDescription().get(0).getIconID();
+
+                switch (icon) {
+                    case "01d":
+                        image.setImageResource(R.drawable.weather_icon_sun);
+                        break;
+                    case "01n":
+                        image.setImageResource(R.drawable.weather_icon_moon);
+                        break;
+                    case "02d":
+                        image.setImageResource(R.drawable.weather_icon_sun_cloud);
+                        break;
+                    case "02n":
+                        image.setImageResource(R.drawable.weather_icon_moon_cloud);
+                        break;
+                    case "03d":
+                    case "03n":
+                        image.setImageResource(R.drawable.weather_icon_cloud);
+                        break;
+                    case "04d":
+                    case "04n":
+                        image.setImageResource(R.drawable.weather_icon_cloud_foggy);
+                        break;
+                    case "09d":
+                    case "09n":
+                        image.setImageResource(R.drawable.weather_icon_cloud_more_rain);
+                        break;
+                    case "10d":
+                        image.setImageResource(R.drawable.weather_icon_sun_cloud_rain);
+                        break;
+                    case "10n":
+                        image.setImageResource(R.drawable.weather_icon_moon_cloud_rain);
+                        break;
+                    case "11d":
+                        image.setImageResource(R.drawable.weather_icon_sun_cloud_thunder_rain);
+                        break;
+                    case "11n":
+                        image.setImageResource(R.drawable.weather_icon_moon_cloud_thunder_rain);
+                        break;
+                    case "13d":
+                    case "13n":
+                        image.setImageResource(R.drawable.weather_icon_snow);
+                        break;
+                    case "50d":
+                    case "50n":
+                        image.setImageResource(R.drawable.weather_icon_foggy);
+                        break;
+                    default:
+                        image.setImageResource(R.drawable.weather_icon_sun_cloud_drop);
+                }
+
+                createCharts(weatherData);
+            }
+
+            @Override
+            public void onFailure(@NotNull Call<WeatherData> call, @NotNull Throwable t) {
+                // Communication error, JSON parsing error, class configuration error...
+                Log.e("/getWeatherData", "onFailure: Something went wrong. " + t.getMessage());
+                Toast.makeText(getContext(), "Sorry, the weather forecast is not available.", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+```
+
+## Showing the data in UI
+Received data is shown in UI according to the created layout file - `fragment_travelling_weather.xml`. Charts are created using AnyChart import. Code for creating "1h expected volume of precipitation" chart is shown below and since all the methods that create charts are extensively commented, we will not explain creation of charts into further details.
+
+```java
+    // Creates chart 1 - 1h expected volume of precipitation
+    private void createChart1(ArrayList<MinutelyForecastData> minutelyForecastData) {
+        // Selecting chart 1 - without it, the last selected chart changes instead
+        APIlib.getInstance().setActiveAnyChartView(chart1);
+
+        // Cartesian system with column chart
+        Cartesian cartesian = AnyChart.column();
+
+        // Preparing data for binding to chart
+        List<DataEntry> data = new ArrayList<>();
+        for (MinutelyForecastData dataItem : minutelyForecastData) {
+            data.add(new ValueDataEntry(dataItem.getTimeHHmm(), dataItem.getPrecipitationVolume()));
+        }
+
+        // Adding data to the chart system
+        Column column = cartesian.column(data);
+
+        // Defining preferences when a column is selected
+        column.tooltip()
+                // {%X} - X value of selected column
+                .titleFormat("Expected at {%X}")
+                .position(Position.CENTER_BOTTOM)
+                .anchor(Anchor.CENTER_BOTTOM)
+                .offsetX(0d)
+                .offsetY(0d)
+                // {%Value} - Y value of selected column
+                .format("Expected precipitation volume: {%Value}{groupsSeparator: }mm");
+
+        // Starting animation
+        cartesian.animation(true);
+
+        cartesian.title("1h volume of precipitation");
+
+        // Scale of y - minimum and maximum Y values (selected to minimum span)
+        cartesian.yScale().minimum(0d);
+
+        // Labels along y axis
+        cartesian.yAxis(0).labels().format("{%Value}{groupsSeparator: }mm");
+
+        // Zoom, interactivity, horizontal scrolling
+        cartesian.tooltip().positionMode(TooltipPositionMode.POINT);
+        cartesian.interactivity().hoverMode(HoverMode.BY_X);
+        cartesian.xScroller(true);
+        OrdinalZoom xZoom = cartesian.xZoom();
+        xZoom.setToPointsCount(6, false, null);
+        xZoom.getStartRatio();
+        xZoom.getEndRatio();
+
+        // Axis titles
+        cartesian.xAxis(0).title("Time");
+        cartesian.yAxis(0).title("Volume");
+
+        // Placing the configured system to wanted chart
+        chart1.setChart(cartesian);
+
+        // Setting the linear layout that wraps the chart to visible
+        linearLayout1.setVisibility(View.VISIBLE);
+    }
+```

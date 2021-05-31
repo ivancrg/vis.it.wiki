@@ -12,7 +12,10 @@ For each trip in list users can click on button "View details". It redirects the
 
 [[ images/chosenTrip.png ]] [[ images/chosenTrip1.png ]]
 
-#RUBINICEV DIO
+# Main travelling screen - geolocation feature
+Main screen of the "On the go" section shows the destination that the user is heading to as well as his current position. Also, the current trip progress is shown (for full implementation home coordinates need to be provided from the database - we have to implement that). Upon starting the fragment, the application will check whether it has been granted the access to the device's location as well as whether the GPS is turned on. If any of mentioned things is missing, the app will prompt the user in order to correct the problem. Picture showing main travelling screen is located below this text.
+
+[[ images/OnTheGo_Main.png ]]
 
 
 # Music feature
@@ -81,7 +84,7 @@ This part of the "On the go" section of the application can be used to check wha
 ## Creating model according to OpenWeatherMap API
 The most time-consuming part of creating weather feature was designing a model that would reflect JSON file structure that OpenWeatherMap Onecall API offers. We used [Online JSON Viewer](http://jsonviewer.stack.hu/) for visualizing the received JSON response and it helped us really much in creating the model. The two pictures below show the difference visualization makes.
 
-[[ images/OWM_Onecall_JSON_Plain.png.png ]] [[ images/OWM_Onecall_JSON_Visualized.png ]]
+[[ images/OWM_Onecall_JSON_Plain.png ]] [[ images/OWM_Onecall_JSON_Visualized.png ]]
 
 Model created with the help of visualization is shown on the picture below.
 

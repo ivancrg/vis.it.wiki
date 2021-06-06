@@ -17,7 +17,7 @@ dependencies {
 After that, we can add the view to the wanted layout file as follows:
 ```xml
 <nl.dionsegijn.konfetti.KonfettiView
-        android:id="@+id/viewKonfetti"
+        android:id="@+id/confetti"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 ```
@@ -25,15 +25,15 @@ After that, we can add the view to the wanted layout file as follows:
 The last step for creating confetti animation is writing the code which will be executed in order to start the animation:
 ```java
 confetti.build()
-             .addColors(Color.YELLOW, Color.GREEN, Color.RED, Color.BLUE, Color.CYAN)
-             .setDirection(0.0, 359.0)
-             .setSpeed(1f, 5f)
-             .setFadeOutEnabled(true)
-             .setTimeToLive(2000L)
-             .addShapes(Shape.Square.INSTANCE, Shape.Circle.INSTANCE, starShape, carShape, exploreShape, locationShape, airplaneShape)
-             .addSizes(new Size(16, 35f))
-             .setPosition(-50f, confetti.getWidth() + 50f, -50f, -50f)
-             .streamFor(300, 5000L);
+        .addColors(Color.YELLOW, Color.GREEN, Color.RED, Color.BLUE, Color.CYAN)
+        .setDirection(0.0, 359.0)
+        .setSpeed(1f, 5f)
+        .setFadeOutEnabled(true)
+        .setTimeToLive(2000L)
+        .addShapes(Shape.Square.INSTANCE, Shape.Circle.INSTANCE, starShape, carShape, exploreShape, locationShape, airplaneShape)
+        .addSizes(new Size(16, 35f))
+        .setPosition(-50f, confetti.getWidth() + 50f, -50f, -50f)
+        .streamFor(300, 5000L);
 ```
 
 We think that all of the methods being executed on an instance of KonfettiView are pretty straightforward to understand.
